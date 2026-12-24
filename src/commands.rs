@@ -5,34 +5,10 @@ use anyhow::Result;
 use crate::args::SubCommand;
 use crate::context::Context;
 
-pub mod alias;
-pub mod bucket;
-pub mod cache;
-pub mod cat;
-pub mod checkup;
-pub mod cleanup;
-pub mod config;
-pub mod create;
-pub mod depends;
-pub mod download;
-pub mod export;
-pub mod help;
-pub mod hold;
-pub mod home;
-pub mod import;
-pub mod info;
-pub mod install;
-pub mod list;
-pub mod prefix;
-pub mod reset;
-pub mod search;
-pub mod shim;
-pub mod status;
-pub mod unhold;
-pub mod uninstall;
-pub mod update;
-pub mod virustotal;
-pub mod which;
+pub mod apps;
+pub mod inspect;
+pub mod manifests;
+pub mod system;
 
 /// Uniform interface for CLI commands.
 pub trait Command {

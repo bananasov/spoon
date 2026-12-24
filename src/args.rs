@@ -1,62 +1,17 @@
 use clap::{Parser, Subcommand, ValueEnum};
 
-pub mod alias;
-pub mod bucket;
-pub mod cache;
-pub mod cat;
-pub mod checkup;
-pub mod cleanup;
-pub mod config;
-pub mod create;
-pub mod depends;
-pub mod download;
-pub mod export;
-pub mod help;
-pub mod hold;
-pub mod home;
-pub mod import;
-pub mod info;
-pub mod install;
-pub mod list;
-pub mod prefix;
-pub mod reset;
-pub mod search;
-pub mod shim;
-pub mod status;
-pub mod unhold;
-pub mod uninstall;
-pub mod update;
-pub mod virustotal;
-pub mod which;
+pub mod apps;
+pub mod inspect;
+pub mod manifests;
+pub mod system;
 
-use alias::AliasArgs;
-use bucket::BucketArgs;
-use cache::CacheArgs;
-use cat::CatArgs;
-use checkup::CheckupArgs;
-use cleanup::CleanupArgs;
-use config::ConfigArgs;
-use create::CreateArgs;
-use depends::DependsArgs;
-use download::DownloadArgs;
-use export::ExportArgs;
-use help::HelpArgs;
-use hold::HoldArgs;
-use home::HomeArgs;
-use import::ImportArgs;
-use info::InfoArgs;
-use install::InstallArgs;
-use list::ListArgs;
-use prefix::PrefixArgs;
-use reset::ResetArgs;
-use search::SearchArgs;
-use shim::ShimArgs;
-use status::StatusArgs;
-use unhold::UnholdArgs;
-use uninstall::UninstallArgs;
-use update::UpdateArgs;
-use virustotal::VirustotalArgs;
-use which::WhichArgs;
+use apps::{
+    CatArgs, CleanupArgs, DependsArgs, DownloadArgs, HoldArgs, InfoArgs, InstallArgs, ListArgs,
+    ResetArgs, SearchArgs, StatusArgs, UnholdArgs, UninstallArgs, UpdateArgs,
+};
+use inspect::{HomeArgs, PrefixArgs, VirustotalArgs, WhichArgs};
+use manifests::{CreateArgs, ExportArgs, ImportArgs};
+use system::{AliasArgs, BucketArgs, CacheArgs, CheckupArgs, ConfigArgs, HelpArgs, ShimArgs};
 
 #[derive(Debug, Clone, Parser)]
 #[clap(disable_help_subcommand = true)]
