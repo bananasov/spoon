@@ -2,6 +2,7 @@ use clap::Parser;
 
 mod args;
 pub mod config;
+pub mod git;
 pub mod manifests;
 pub mod paths;
 
