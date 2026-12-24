@@ -1,14 +1,32 @@
+use std::process::ExitCode;
+
 use clap::Parser;
 
 mod args;
 pub mod buckets;
+pub mod commands;
 pub mod config;
+pub mod context;
 pub mod git;
 pub mod manifests;
 pub mod paths;
 
-fn main() -> anyhow::Result<()> {
+fn main() -> ExitCode {
     let args = args::Args::parse();
 
-    Ok(())
+    let mut ctx = match context::Context::load() {
+        Ok(ctx) => ctx,
+        Err(err) => {
+            eprintln!("ERROR {err:#}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    match commands::run(args.subcommand, &mut ctx) {
+        Ok(code) => code,
+        Err(err) => {
+            ctx.output.error(format!("{err:#}"));
+            ExitCode::FAILURE
+        }
+    }
 }
