@@ -2,6 +2,7 @@ use std::process::ExitCode;
 
 use clap::Parser;
 
+pub mod apps;
 mod args;
 pub mod buckets;
 pub mod commands;

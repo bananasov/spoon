@@ -1,4 +1,3 @@
-use std::env;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -34,7 +33,7 @@ fn locate(command: &str, config: &Config) -> Option<PathBuf> {
     let user_shims = paths::scoop_dir(config)
         .ok()
         .and_then(|dir| std::path::absolute(dir.join("shims")).ok());
-    let global_shims = std::path::absolute(global_dir(config).join("shims")).ok();
+    let global_shims = std::path::absolute(paths::global_dir(config).join("shims")).ok();
 
     if user_shims
         .as_deref()
@@ -70,26 +69,6 @@ fn find_command(command: &str) -> Option<PathBuf> {
     }
 
     None
-}
-
-/// Returns the global Scoop root directory.
-fn global_dir(config: &Config) -> PathBuf {
-    if let Some(dir) = env::var_os("SCOOP_GLOBAL").filter(|value| !value.is_empty()) {
-        return PathBuf::from(dir);
-    }
-
-    if let Some(dir) = config
-        .global_path
-        .as_ref()
-        .filter(|path| !path.as_os_str().is_empty())
-    {
-        return dir.clone();
-    }
-
-    let base = env::var_os("ProgramData")
-        .filter(|value| !value.is_empty())
-        .map_or_else(|| PathBuf::from(r"C:\ProgramData"), PathBuf::from);
-    base.join("scoop")
 }
 
 /// Returns whether `path` is a Scoop PowerShell alias.

@@ -32,6 +32,30 @@ pub fn scoop_dir(config: &Config) -> Result<PathBuf> {
         .context("could not determine home directory for Scoop root")
 }
 
+/// Returns the global Scoop root directory.
+///
+/// Resolution order: `SCOOP_GLOBAL` environment variable, `global_path`
+/// config, then `%ProgramData%\scoop`.
+#[must_use]
+pub fn global_dir(config: &Config) -> PathBuf {
+    if let Some(dir) = env::var_os("SCOOP_GLOBAL").filter(|value| !value.is_empty()) {
+        return PathBuf::from(dir);
+    }
+
+    if let Some(dir) = config
+        .global_path
+        .as_ref()
+        .filter(|path| !path.as_os_str().is_empty())
+    {
+        return dir.clone();
+    }
+
+    let base = env::var_os("ProgramData")
+        .filter(|value| !value.is_empty())
+        .map_or_else(|| PathBuf::from(r"C:\ProgramData"), PathBuf::from);
+    base.join("scoop")
+}
+
 /// Returns the Scoop buckets directory.
 ///
 /// # Errors

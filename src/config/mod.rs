@@ -35,6 +35,14 @@ pub struct Config {
     #[serde(default)]
     pub cache_path: Option<PathBuf>,
 
+    /// Skip the `current` junction and resolve versions from version directories.
+    #[serde(default)]
+    pub no_junction: bool,
+
+    /// Default architecture used when installing apps.
+    #[serde(default)]
+    pub default_architecture: Option<String>,
+
     /// Unknown configuration options preserved when loading and saving.
     #[serde(flatten)]
     extra: Map<String, Value>,
