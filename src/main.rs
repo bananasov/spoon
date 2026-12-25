@@ -7,11 +7,13 @@ pub mod buckets;
 pub mod commands;
 pub mod config;
 pub mod context;
+pub mod database;
 pub mod git;
 pub mod manifests;
 pub mod paths;
 
-fn main() -> ExitCode {
+#[tokio::main]
+async fn main() -> ExitCode {
     let args = args::Args::parse();
 
     let mut ctx = match context::Context::load() {

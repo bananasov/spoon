@@ -3,6 +3,7 @@ use std::fmt::Display;
 use anyhow::Result;
 
 use crate::config::Config;
+use crate::database::Database;
 use crate::git::Git;
 
 /// Shared command execution context.
@@ -41,6 +42,17 @@ impl Context {
     /// Returns an error if Git cannot be found.
     pub fn git(&self) -> Result<Git> {
         Git::discover(&self.config)
+    }
+
+    /// Opens the Scoop manifest cache database.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the Scoop root cannot be determined or the database
+    /// cannot be opened.
+    pub async fn database(&self) -> Result<Database> {
+        let path = crate::paths::scoop_dir(&self.config)?.join("scoop.db");
+        Database::open(path).await
     }
 }
 
