@@ -2469,6 +2469,7 @@ dependencies = [
  "dirs",
  "serde",
  "serde_json",
+ "time",
  "tokio",
  "turso",
 ]

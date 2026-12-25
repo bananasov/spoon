@@ -1,6 +1,6 @@
 use clap::Args;
 
-use crate::args::Architecture;
+use crate::args::architecture::Architecture;
 
 /// Download apps in the cache folder and verify hashes
 #[derive(Debug, Clone, Args)]

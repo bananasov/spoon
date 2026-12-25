@@ -1,6 +1,6 @@
 use clap::Args;
 
-use crate::args::Architecture;
+use crate::args::architecture::Architecture;
 
 /// Install apps
 #[derive(Debug, Clone, Args)]

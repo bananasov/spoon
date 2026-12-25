@@ -1,6 +1,7 @@
-use clap::{Parser, Subcommand, ValueEnum};
+use clap::{Parser, Subcommand};
 
 pub mod apps;
+pub mod architecture;
 pub mod inspect;
 pub mod manifests;
 pub mod system;
@@ -18,16 +19,6 @@ use system::{AliasArgs, BucketArgs, CacheArgs, CheckupArgs, ConfigArgs, HelpArgs
 pub struct Args {
     #[clap(subcommand)]
     pub subcommand: SubCommand,
-}
-
-#[derive(Debug, Clone, Copy, ValueEnum)]
-pub enum Architecture {
-    #[value(name = "32bit")]
-    X86,
-    #[value(name = "64bit")]
-    X64,
-    #[value(name = "arm64")]
-    Arm64,
 }
 
 #[derive(Debug, Clone, Subcommand)]
