@@ -1,5 +1,8 @@
 //! App installation paths and discovery.
 
+pub mod installed;
+pub mod version;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 
