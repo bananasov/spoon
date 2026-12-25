@@ -1,5 +1,6 @@
 //! App installation paths and discovery.
 
+pub mod install_info;
 pub mod installed;
 pub mod version;
 
