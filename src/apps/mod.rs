@@ -1,5 +1,7 @@
 //! App installation paths and discovery.
 
+pub mod architecture;
+pub mod deprecated;
 pub mod install_info;
 pub mod installed;
 pub mod version;
