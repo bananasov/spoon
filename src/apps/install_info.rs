@@ -1,7 +1,8 @@
 //! Installed app install info.
 
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::time::SystemTime;
 
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -29,6 +30,31 @@ pub struct InstallInfo {
     pub hold: Option<bool>,
 }
 
+/// Returns the install info file for an installed app version.
+///
+/// Checks `scoop-install.json`, falling back to `install.json`.
+///
+/// # Errors
+///
+/// Returns an error if the version directory cannot be determined.
+pub fn install_info_path(
+    config: &Config,
+    app: &str,
+    version: &str,
+    scope: InstallScope,
+) -> Result<Option<PathBuf>> {
+    Ok(install_info_path_in(&version_dir(
+        config, app, version, scope,
+    )?))
+}
+
+fn install_info_path_in(dir: &Path) -> Option<PathBuf> {
+    ["scoop-install.json", "install.json"]
+        .into_iter()
+        .map(|file| dir.join(file))
+        .find(|path| path.is_file())
+}
+
 /// Reads install info for an installed app version.
 ///
 /// Reads `scoop-install.json`, falling back to `install.json`. A missing or
@@ -48,25 +74,36 @@ pub fn read_install_info(
 }
 
 fn read_install_info_in(dir: &Path) -> Result<Option<InstallInfo>> {
-    for file in ["scoop-install.json", "install.json"] {
-        let path = dir.join(file);
-        let content = match fs::read_to_string(&path) {
-            Ok(content) => content,
-            Err(err) if err.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(err) => {
-                return Err(err)
-                    .with_context(|| format!("failed to read install info {}", path.display()));
-            }
-        };
+    let Some(path) = install_info_path_in(dir) else {
+        return Ok(None);
+    };
+    read_install_info_file(&path)
+}
 
-        // Scoop treats an invalid install info file as missing.
-        let Ok(info) = serde_json::from_str::<InstallInfo>(&content) else {
-            return Ok(None);
-        };
-        return Ok(Some(info));
-    }
+fn read_install_info_file(path: &Path) -> Result<Option<InstallInfo>> {
+    let content = match fs::read_to_string(path) {
+        Ok(content) => content,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(err) => {
+            return Err(err)
+                .with_context(|| format!("failed to read install info {}", path.display()));
+        }
+    };
 
-    Ok(None)
+    // Scoop treats an invalid install info file as missing.
+    Ok(serde_json::from_str::<InstallInfo>(&content).ok())
+}
+
+/// Returns the modified time of an install info file.
+///
+/// # Errors
+///
+/// Returns an error if the file metadata or modified time cannot be read.
+pub fn install_info_modified(path: &Path) -> Result<SystemTime> {
+    fs::metadata(path)
+        .with_context(|| format!("failed to read metadata for {}", path.display()))?
+        .modified()
+        .with_context(|| format!("failed to read modified time for {}", path.display()))
 }
 
 #[cfg(test)]

@@ -10,7 +10,7 @@ dirs = "7.0"
 regex = "1"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
-time = { version = "0.3", features = ["formatting"] }
+time = { version = "0.3", features = ["formatting", "local-offset"] }
 tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }
 turso = "0.9.0-pre.10"
 which = "8.0.7"
