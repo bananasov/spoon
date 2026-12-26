@@ -4,6 +4,7 @@ pub mod architecture;
 pub mod deprecated;
 pub mod install_info;
 pub mod installed;
+pub mod query;
 pub mod version;
 
 use std::fs;
