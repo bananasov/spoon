@@ -2,8 +2,11 @@ pub mod architecture;
 pub mod autoupdate;
 pub mod checkver;
 pub mod common;
+mod find;
+mod installed;
 pub mod installer;
 pub mod license;
+pub mod lookup;
 pub mod manifest;
 
 pub use architecture::*;

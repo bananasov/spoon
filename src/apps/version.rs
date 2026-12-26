@@ -6,7 +6,7 @@ use std::path::Path;
 use anyhow::{Context, Result};
 use serde::Deserialize;
 
-use super::installed::installed_versions_in;
+use super::installed::installed_versions;
 use super::{InstallScope, app_dir};
 use crate::config::Config;
 
@@ -34,7 +34,7 @@ pub fn current_version(config: &Config, app: &str, scope: InstallScope) -> Resul
         }
     }
 
-    Ok(installed_versions_in(&app_path)?.pop())
+    Ok(installed_versions(config, app, scope)?.pop())
 }
 
 #[derive(Deserialize)]

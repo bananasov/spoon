@@ -43,6 +43,10 @@ pub struct Config {
     #[serde(default)]
     pub default_architecture: Option<String>,
 
+    /// Style passed to `bat` when printing manifests.
+    #[serde(default)]
+    pub cat_style: Option<String>,
+
     /// Unknown configuration options preserved when loading and saving.
     #[serde(flatten)]
     extra: Map<String, Value>,
