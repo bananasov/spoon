@@ -2,7 +2,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Resolves a Scoop shim to the executable or script it targets.
-pub(super) fn resolve_shim(path: &Path) -> Option<PathBuf> {
+pub fn resolve_shim(path: &Path) -> Option<PathBuf> {
     let shim_path = if path
         .extension()
         .is_some_and(|ext| ext.eq_ignore_ascii_case("exe"))
@@ -29,7 +29,7 @@ fn shim_target(shim_path: &Path) -> Option<String> {
 }
 
 /// Parses a shim file's contents into its target path.
-pub(super) fn parse_shim_target(content: &str, is_shim: bool) -> Option<String> {
+fn parse_shim_target(content: &str, is_shim: bool) -> Option<String> {
     if is_shim {
         return parse_shim_file_target(content);
     }
@@ -72,7 +72,7 @@ fn shim_line_target(line: &str) -> Option<&str> {
 }
 
 /// Returns the last quoted path in a shim file, matching Scoop's fallback.
-pub(super) fn last_quoted_target(content: &str) -> Option<String> {
+fn last_quoted_target(content: &str) -> Option<String> {
     let mut last = None;
     let mut rest = content;
 

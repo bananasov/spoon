@@ -21,7 +21,7 @@ pub fn installed_versions(config: &Config, app: &str, scope: InstallScope) -> Re
     installed_versions_in(&app_dir(config, app, scope)?)
 }
 
-pub(super) fn installed_versions_in(app_path: &Path) -> Result<Vec<String>> {
+fn installed_versions_in(app_path: &Path) -> Result<Vec<String>> {
     let entries = match fs::read_dir(app_path) {
         Ok(entries) => entries,
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
